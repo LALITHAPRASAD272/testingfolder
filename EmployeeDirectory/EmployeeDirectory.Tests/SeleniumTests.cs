@@ -16,6 +16,28 @@ public class SeleniumTests
     {
         driver = new ChromeDriver();
     }
+    using OpenQA.Selenium;
+using OpenQA.Selenium.Chrome;
+
+public IWebDriver driver;
+
+[SetUp]
+public void Setup()
+{
+    var options = new ChromeOptions();
+
+    // REQUIRED for Jenkins/Linux
+    options.AddArgument("--headless=new");
+    options.AddArgument("--no-sandbox");
+    options.AddArgument("--disable-dev-shm-usage");
+    options.AddArgument("--disable-gpu");
+    options.AddArgument("--window-size=1920,1080");
+
+    // Optional but safer
+    options.AddArgument("--remote-allow-origins=*");
+
+    driver = new ChromeDriver(options);
+}
 
     // ✅ Add Employee
     [Test]
